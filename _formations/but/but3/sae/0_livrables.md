@@ -2,7 +2,7 @@
 layout: page
 type: formation
 title: Livrables attendus
-description: Consignes du rapport et du code à rendre
+description: Consignes de l'oral et du code à rendre
 category: BUT 3 - SAÉ migration vers NoSQL
 visible: true
 img: /assets/img/but/but3/sae/livrable.jpg
@@ -23,36 +23,43 @@ mermaid:
 > Cette première séance pose les fondations de tout le projet : comprendre la base, puis écrire les requêtes qui serviront de test de réussite à la migration.
 {: .block-example }
 
-Lucia ORSINI attend de vous une réponse claire à sa demande : **migrer la base de Radio Kiosque vers NoSQL, en prouvant que rien n'a été perdu ni déformé**. Pour cela, vous devez rendre un **rapport** qui présente et justifie votre migration, ainsi que le **code** qui l'a réalisée et vérifiée.
+Lucia ORSINI attend de vous une réponse claire à sa demande : **migrer la base de Radio Kiosque vers NoSQL, en prouvant que rien n'a été perdu ni déformé**. Pour cela, vous présenterez et justifierez votre migration lors d'une **soutenance orale**, et vous rendrez le **code** qui l'a réalisée et vérifiée.
 
-| Livrable | Format | Où le déposer |
+| Livrable | Format | Modalités |
 |---|---|---|
-| **Rapport** | PDF | Moodle, onglet **SAÉ - Rapport** |
-| **Code** | Notebook Python | Dépôt GitHub `sae-groupeXX`, dont le lien est indiqué dans le fichier *Composition des groupes* |
+| **Oral** | Soutenance en binôme de 20 minutes | Support de présentation à déposer sur Moodle |
+| **Code** | Notebooks Python | Dépôt GitHub `sae-groupeXX`, dont le lien est indiqué dans le fichier *Composition des groupes* |
 
-## :blue_book: Rapport
+## :microphone: Oral
 
-Le rapport a pour objectif de présenter la migration : contexte, difficultés rencontrées, méthodologie, architecture cible, etc. Il doit contenir tout ce qui vous semble pertinent pour discuter de la migration d'une base de données relationnelle vers une base de données NoSQL.
+L'oral a pour objectif de présenter la migration : contexte, difficultés rencontrées, méthodologie, architecture cible, etc. Il doit aborder tout ce qui vous semble pertinent pour discuter de la migration d'une base de données relationnelle vers une base de données NoSQL.
 
-Pensez que votre lectrice est la directrice de la radio : elle connaît son activité, mais pas forcément les détails techniques. Chaque choix doit donc être **justifié** par rapport à ses besoins, et pas seulement décrit.
+Imaginez que vous présentez votre travail à la directrice de la radio : elle connaît son activité, mais pas forcément les détails techniques. Chaque choix doit donc être **justifié** par rapport à ses besoins, et pas seulement décrit.
 
-Le rapport doit faire **5-10 pages** (format PDF). Vous pouvez ajouter des images si vous le souhaitez. Toute image doit être légendée et référencée dans le texte.
+Chaque groupe dispose de **20 minutes** :
 
-Le rapport doit être déposé sur Moodle dans l'onglet **SAÉ - Rapport**.
+| Temps | Déroulé |
+|---|---|
+| 13 minutes | Présentation par le binôme |
+| 7 minutes | Questions |
+
+Les deux membres du binôme prennent la parole. Appuyez-vous sur un support de présentation : schémas, exemples de documents et tableaux de résultats, etc. Toute figure doit être lisible et commentée.
+
+Le support de présentation doit être **déposé sur Moodle** au plus tard le jour de la soutenance dans l'onglet ***SAÉ - Slides***.
 
 ### Plan conseillé
 
 Ce plan est une suggestion. Vous restez libres de l'organiser autrement, du moment que les points suivants sont couverts.
 
-| Partie | Contenu attendu | Place indicative |
-|---|---|---|
-| **Contexte et enjeux** | La radio, ses trois problèmes (lenteur, diffusions perdues, jointures à rallonge) et ses contraintes métier (protection du jeune public, quota de nouveautés, déclaration aux sociétés de droits), ainsi que le projet d'antenne consacrée aux podcasts. | ½ à 1 page |
-| **Méthodologie** | Les quatre étapes de la SAÉ et la manière dont vous les avez menées. Comment vous avez travaillé en binôme. | ½ à 1 page |
-| **Choix du type de base NoSQL** | Le type de base que vous avez jugé le plus adapté aux besoins de la radio, **et pourquoi**. Comparez-le aux autres familles de bases NoSQL que vous avez envisagées : quels avantages et quelles limites pour *ce* cas d'usage ? Appuyez-vous sur les requêtes de la séance 1 et sur les contraintes métier. | 1 page |
-| **Architecture cible** | La structure de vos données dans la base retenue : schéma et exemple concret pour chaque élément. **Justifiez vos choix** : qu'avez-vous regroupé, séparé, dupliqué par rapport au relationnel, et pourquoi ? Expliquez en particulier comment vous avez traité les cas qui ne se prêtent pas à une copie directe (relation N-N entre titres et artistes, diffusions très nombreuses, colonnes `genres` et `languages` des podcasts, dates et booléens). | 1 à 2 pages |
-| **Migration** | L'algorithme du script, les transformations réalisées et les difficultés rencontrées (et comment vous les avez résolues). | 1 à 2 pages |
-| **Vérification** | La preuve que la migration est réussie : pour chaque requête, comparaison entre les résultats SQL (dossier `references`) et NoSQL. Indiquez ce qui est identique et **expliquez honnêtement les écarts éventuels**. Un tableau récapitulatif des 13 requêtes est bienvenu. | 1 à 2 pages |
-| **Analyse critique** | Ce que la migration apporte, et ce qu'elle coûte : revenez sur les trois problèmes de la directrice et dites lesquels sont réellement résolus par votre solution. Terminez par une recommandation claire à la directrice. | ½ à 1 page |
+| Partie | Contenu attendu                                                                                                                                                                                                                                            | Temps indicatif |
+|---|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------|
+| **Contexte et enjeux** | La radio, ses problèmes et ses contraintes métier, ainsi que le projet d'antenne consacrée aux podcasts.                                                                                                                                                   | 10 %            |
+| **Méthodologie** | Les différentes étapes de la SAÉ et la manière dont vous les avez menées. Comment vous avez travaillé en binôme.                                                                                                                                           | 10 %            |
+| **Choix du type de base NoSQL** | Le type de base que vous avez jugé le plus adapté aux besoins de la radio, **et pourquoi**. Comparez-le aux autres familles de bases NoSQL que vous avez envisagées : quels avantages et quelles limites pour *ce* cas d'usage ?                           | 15 %            |
+| **Architecture cible** | La structure de vos données dans la base retenue : schéma et exemple concret pour chaque élément. **Justifiez vos choix** : qu'avez-vous regroupé, séparé, dupliqué par rapport au relationnel, et pourquoi ?                                              | 20 %            |
+| **Migration** | L'algorithme du script, les transformations réalisées et les difficultés rencontrées (et comment vous les avez résolues).                                                                                                                                  | 15 %            |
+| **Vérification** | La preuve que la migration est réussie : pour chaque requête, comparaison entre les résultats avant/après. Un tableau récapitulatif des 13 requêtes est bienvenu.                                                                                          | 20 %            |
+| **Analyse critique** | Ce que la migration apporte, et ce qu'elle coûte : revenez sur les problèmes de la directrice et dites lesquels sont réellement résolus par votre solution. Terminez par une recommandation claire à la directrice.                                   | 10 %            |
 
 > :bulb: Un résultat différent entre SQL et NoSQL n'est pas une faute en soi : c'est une information. Ce qui est évalué, c'est votre capacité à **l'identifier, l'expliquer et le corriger**.
 {:.block-example}
@@ -61,10 +68,11 @@ Citez les sources (documentation, tutoriels, outils) que vous avez utilisées.
 
 ## :computer: Code
 
-Pour ce qui est du code, vous devez rendre le code (commenté, propre et clair) des séances 1 et 3 :
+Pour ce qui est du code, vous devez rendre le code (commenté, propre et clair) des trois séances :
 
 - **Séance 1** : les requêtes SQL sur la base `RadioKiosque.sqlite`, ainsi que le dossier `references` contenant le résultat de chaque requête (`q1.csv`, `q2.csv`, etc.) ;
-- **Séance 3** : le code ayant permis la migration de SQLite vers la base NoSQL que vous aurez retenue, ainsi que les requêtes réécrites en NoSQL qui permettent de la vérifier.
+- **Séance 2** : le code ayant permis la migration de SQLite vers la base NoSQL que vous aurez retenue, ainsi que les contrôles de volumétrie ;
+- **Séance 3** : les requêtes réécrites en NoSQL et leur comparaison avec les références, qui permettent de vérifier la migration.
 
 Il est préférable de rendre un notebook Python (les fichiers Python seront également acceptés).
 
@@ -74,7 +82,8 @@ Votre dépôt devrait ressembler à ceci :
 sae-groupeXX/
 ├── queries.ipynb        # séance 1 : requêtes SQL
 ├── references/          # q1.csv ... q13.csv
-├── migration.ipynb      # séance 3 : migration et requêtes NoSQL
+├── migration.ipynb      # séance 2 : migration et contrôles de volumétrie
+├── non_regression.ipynb # séance 3 : requêtes NoSQL et tests de non-régression
 └── ...
 ```
 
@@ -87,22 +96,21 @@ Le code doit être mis sur un repo GitHub dont vous mettrez le lien sur le fichi
 
 Prenez quelques minutes pour vérifier ces points :
 
-- [ ] Le rapport fait entre 5 et 10 pages, au format PDF, avec des images légendées et référencées dans le texte.
-- [ ] Le rapport justifie le type de base NoSQL retenu et les choix de structure des données.
-- [ ] Le rapport a été déposé sur Moodle dans l'onglet **SAÉ - Rapport**.
-- [ ] Le dépôt GitHub contient bien le code des séances 1 et 3 et le dossier `references`, et le lien figure dans le fichier *Composition des groupes*.
+- [ ] L'oral justifie le type de base NoSQL retenu et les choix de structure des données.
+- [ ] Le support est lisible (schémas, tableaux, exemples de documents).
+- [ ] Le support de présentation a été déposé sur Moodle.
+- [ ] Le dépôt GitHub contient le code des trois séances avec le dossier `references`, et le lien figure dans le fichier *Composition des groupes*.
 - [ ] Le code est commenté, propre et clair, et les notebooks s'exécutent du début à la fin.
 - [ ] Aucun mot de passe ni identifiant n'apparaît dans le dépôt.
 
+## :date: Dates
 
-## :date: Date de rendu
+| Groupe | Rendu du code               | Oral                  |
+|--------|-----------------------------|-----------------------|
+| VCOD   | 10 janvier 2027 à 19 heures | 14 ou 15 janvier 2027 |
+| EMS    | 17 janvier 2027 à 19 heures | 21 ou 22 janvier 2027 |
 
- Le rapport et le code sont à rendre à la **même date limite**.
+Pour les oraux, l'horaire de passage de chaque groupe vous sera communiqué.
 
-| Groupe | Date limite                 |
-|--------|-----------------------------|
-| VCOD   | 30 janvier 2027 à 19 heures |
-| EMS    | 6 février 2027 à 19 heures  |
-
-> :warning: Attention, tout rendu en retard sera pénalisé par 1 point par heure de retard, calculé par rapport à la date limite de votre groupe. Au-delà de 5 heures de retard, plus aucun rendu ne sera accepté et la note de 0 sera attribuée.
+> :warning: Attention, tout rendu du code en retard sera pénalisé par 1 point par heure de retard, calculé par rapport à la date limite de votre groupe. Au-delà de 5 heures de retard, plus aucun rendu ne sera accepté et la note de 0 sera attribuée.
 {:.block-warning}
