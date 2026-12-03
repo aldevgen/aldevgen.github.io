@@ -202,7 +202,7 @@ Pour cela, allez dans les paramètres et sélectionnez le menu `Collaborators` p
 
 {% include figure.liquid loading="eager" path="assets/img/but/but3/sae/git-add-collaborators.png" title="Git" class="img-fluid rounded z-depth-1 mx-auto d-block" %}
 
-Cela va ensuite ouvrir un menu où vous pouvez saisir le nom d'utilisateur de votre binôme.
+Cela va ensuite ouvrir un menu où vous pouvez saisir le nom d'utilisateur·ice de votre binôme.
 
 {% include figure.liquid loading="eager" path="assets/img/but/but3/sae/git-add-people-to-repo.png" title="Git" class="img-fluid rounded z-depth-1 mx-auto d-block" %}
 
