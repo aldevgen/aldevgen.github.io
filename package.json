@@ -1,6 +1,7 @@
 {
   "devDependencies": {
     "@shopify/prettier-plugin-liquid": "1.10.0",
-    "prettier": "3.9.4"
+    "prettier": "3.9.4",
+    "purgecss": "8.0.0"
   }
 }
