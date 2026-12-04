@@ -1,12 +1,14 @@
 # Migration de la base de données
 
+<!-- prettier-ignore -->
 > :exclamation: **Intelligence artificielle interdite.** Il est strictement interdit de transmettre
 > tout ou partie de ce support (questions, scripts, captures d'écran) à une IA générative (ChatGPT,
 > Claude, Gemini, Copilot, Mistral, etc.).
-> {:.block-danger}
+{:.block-danger}
 
+<!-- prettier-ignore -->
 > **En bref.** Vous disposez des résultats de référence des 13 requêtes. Il s'agit maintenant de choisir la base NoSQL de Radio Kiosque, de concevoir la structure de ses données, puis d'écrire le script Python qui y transfère tout le contenu de `RadioKiosque.sqlite`, sans rien perdre.
-> {: .block-example }
+{:.block-example }
 
 À la fin de cette séance, vous devez avoir :
 
@@ -29,8 +31,9 @@ flowchart LR
     style E3 stroke-width:3px
 ```
 
+<!-- prettier-ignore -->
 > :warning: Avant de commencer, vérifiez que votre dépôt contient bien le dossier `references` avec les fichiers `q1.csv` à `q13.csv`. Ces fichiers ne doivent **plus être modifiés** : ils sont la mémoire de ce que contenait la base avant la migration.
-> {:.block-warning}
+{:.block-warning}
 
 # 1. Choisir le type de base NoSQL
 
@@ -71,5 +74,6 @@ Pour chaque requête de la séance 1, notez :
 
 Repérez les données et les liens nécessaires pour répondre à chaque requête. Identifiez les éléments communs entre requêtes et utilisez-les pour construire votre modèle cible.
 
+<!-- prettier-ignore -->
 > :raising_hand: **Point de passage.** Faites valider votre modèle avec moi avant d'écrire le script de migration. Un modèle mal adapté aux requêtes se paie au moment de les réécrire, en séance 3.
-> {:.block-example}
+{:.block-example}
