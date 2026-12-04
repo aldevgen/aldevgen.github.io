@@ -105,6 +105,11 @@ ninja.data = [{
           title: 'Séance 2',
           description: "Migration de la base de données",
           section: "Formations",handler: () => {
+              window.location.href = "/formations/but/but3/sae/migration-document/";
+            },},{id: "formations-séance-2",
+          title: 'Séance 2',
+          description: "Migration de la base de données",
+          section: "Formations",handler: () => {
               window.location.href = "/formations/but/but3/sae/migration/";
             },},{id: "formations-séance-3",
           title: 'Séance 3',
