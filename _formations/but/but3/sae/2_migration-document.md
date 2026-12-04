@@ -68,8 +68,9 @@ flowchart LR
 
 Répétez les étapes 3 et 4 pour chaque collection de votre modèle.
 
+<!-- prettier-ignore -->
 > :warning: N'exécutez **pas** de requête SQLite à l'intérieur d'une boucle sur les diffusions : 200 000 requêtes prendraient plusieurs minutes, là où les dictionnaires de recherche prennent moins d'une seconde.
-> {:.block-warning}
+{:.block-warning}
 
 # 5. Premiers contrôles : la volumétrie
 
@@ -79,8 +80,9 @@ Avant même de réécrire les requêtes, une première vérification s'impose : 
 2. Toutes les lignes du tableau doivent afficher `True`. Si ce n'est pas le cas, trouvez quelles lignes ont été perdues, et pourquoi.
 3. Le nombre de lignes ne suffit pas : une valeur peut avoir été mal convertie. Calculez aussi quelques **sommes de contrôle** dans les deux bases : audience totale des diffusions, durée totale diffusée, nombre de titres explicites, durée totale des épisodes de podcasts.
 
+<!-- prettier-ignore -->
 > :bulb: Ces contrôles ne remplacent pas les 13 requêtes de la séance 3 : ils vérifient que rien n'a été **perdu**, pas que la base répond aux **mêmes questions**.
-> {:.block-tip}
+{:.block-tip}
 
 # Versionnage
 
