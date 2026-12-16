@@ -105,12 +105,12 @@ ninja.data = [{
           title: 'Séance 2',
           description: "Migration de la base de données",
           section: "Formations",handler: () => {
-              window.location.href = "/formations/but/but3/sae/migration-document/";
-            },},{id: "formations-séance-2",
-          title: 'Séance 2',
+              window.location.href = "/formations/but/but3/sae/migration/";
+            },},{id: "formations-séances-2-et-3",
+          title: 'Séances 2 et 3',
           description: "Migration de la base de données",
           section: "Formations",handler: () => {
-              window.location.href = "/formations/but/but3/sae/migration/";
+              window.location.href = "/formations/but/but3/sae/migration-document/";
             },},{id: "formations-séance-3",
           title: 'Séance 3',
           description: "Tests de non-régression",
