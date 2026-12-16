@@ -12,6 +12,7 @@ mermaid:
   zoomable: true
 ---
 
+<!-- prettier-ignore -->
 > :exclamation: **Intelligence artificielle interdite.** Il est strictement interdit de transmettre
   tout ou partie de ce support (questions, scripts, captures d'écran) à une IA générative (ChatGPT,
   Claude, Gemini, Copilot, Mistral, etc.).
@@ -19,6 +20,7 @@ mermaid:
 
 # Tests de non-régression
 
+<!-- prettier-ignore -->
 > **En bref.** La base NoSQL est remplie. Reste à le **prouver** à Lucia ORSINI : la nouvelle base doit répondre aux 13 questions de la séance 1 exactement comme l'ancienne. C'est l'étape 4 de la méthodologie, et la preuve centrale de votre oral.
 {: .block-example }
 
@@ -45,6 +47,7 @@ flowchart LR
     C -- "différent" --> KO["❌ chercher la cause"]
 ```
 
+<!-- prettier-ignore -->
 > :warning: Les fichiers de référence ne doivent **jamais** être modifiés pour faire passer un test. Si une référence vous semble fausse, expliquez-le à l'oral, mais laissez-la telle quelle : une référence corrigée après coup ne prouve plus rien.
 {:.block-warning}
 
@@ -98,6 +101,7 @@ Lorsque l'ordre des lignes n'est pas entièrement déterminé par la requête (d
 results[5] = compare(q5, 5, sort_by=["artist_id"])
 ```
 
+<!-- prettier-ignore -->
 > :bulb: N'utilisez `sort_by` que lorsque l'ordre est réellement indéterminé, et dites-le à l'oral. Si la requête de la séance 1 précisait un ordre (`ORDER BY`), votre requête NoSQL doit le respecter.
 {:.block-tip}
 
@@ -109,31 +113,31 @@ Vous pouvez utiliser `find` et `aggregate`, ainsi que `pandas` pour une **mise e
 
 Voici, pour certaines requêtes, les points auxquels faire attention :
 
-| Requête | Point d'attention |
-|---|---|
-| 1 | Comment reconnaître, avec votre modèle, un·e auditeur·ice sans demande ? |
-| 3 | L'ordre des tranches horaires est un ordre **métier** (matin, après-midi, soirée, nuit), pas l'ordre alphabétique. |
-| 4 et 5 | Les titres et les artistes **jamais diffusés** doivent apparaître, avec des valeurs à 0. Partir de la collection des diffusions ne suffit pas (`$lookup`, `$unionWith`...). |
-| 5 | Le tri de la séance 1 laisse-t-il des ex æquo ? |
-| 6 et 7 | La décennie se calcule à partir de la date de sortie de l'album (`$year`). Le tableau croisé peut être construit avec `pivot_table`, comme en séance 1. Si votre référence contient une colonne `decade`, comparez `q6.reset_index()`. |
-| 8 | Une moyenne est un nombre à virgule : la comparaison tolère les infimes écarts d'arrondi. |
-| 9 | L'horodatage doit avoir exactement le même format que dans la référence. |
-| 10 | « Tous les titres de l'album ont été diffusés » : que vaut cette condition pour un album **sans aucun titre** ? Votre requête doit donner le même résultat que la requête SQL. |
-| 11 à 13 | Les classements et les épisodes sont-ils imbriqués dans votre modèle ? Pensez à `$unwind`. |
-| 13 | SQLite et MongoDB n'arrondissent pas toujours de la même façon : comparez `ROUND` et `$round` sur une valeur comme `12.25`. |
+| Requête | Point d'attention                                                                                                                                                                                                                      |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1       | Comment reconnaître, avec votre modèle, un·e auditeur·ice sans demande ?                                                                                                                                                               |
+| 3       | L'ordre des tranches horaires est un ordre **métier** (matin, après-midi, soirée, nuit), pas l'ordre alphabétique.                                                                                                                     |
+| 4 et 5  | Les titres et les artistes **jamais diffusés** doivent apparaître, avec des valeurs à 0. Partir de la collection des diffusions ne suffit pas (`$lookup`, `$unionWith`...).                                                            |
+| 5       | Le tri de la séance 1 laisse-t-il des ex æquo ?                                                                                                                                                                                        |
+| 6 et 7  | La décennie se calcule à partir de la date de sortie de l'album (`$year`). Le tableau croisé peut être construit avec `pivot_table`, comme en séance 1. Si votre référence contient une colonne `decade`, comparez `q6.reset_index()`. |
+| 8       | Une moyenne est un nombre à virgule : la comparaison tolère les infimes écarts d'arrondi.                                                                                                                                              |
+| 9       | L'horodatage doit avoir exactement le même format que dans la référence.                                                                                                                                                               |
+| 10      | « Tous les titres de l'album ont été diffusés » : que vaut cette condition pour un album **sans aucun titre** ? Votre requête doit donner le même résultat que la requête SQL.                                                         |
+| 11 à 13 | Les classements et les épisodes sont-ils imbriqués dans votre modèle ? Pensez à `$unwind`.                                                                                                                                             |
+| 13      | SQLite et MongoDB n'arrondissent pas toujours de la même façon : comparez `ROUND` et `$round` sur une valeur comme `12.25`.                                                                                                            |
 
 ## Interpréter un échec
 
 Un ❌ n'est pas une faute : c'est une **information**. Lisez le message de `compare`, puis cherchez la cause avant de modifier quoi que ce soit.
 
-| Symptôme | Causes possibles |
-|---|---|
-| Colonnes différentes | nom de colonne, ordre des colonnes, colonne en trop (`_id`) |
-| Nombre de lignes différent | lignes perdues pendant la migration (identifiant non unique), lignes sans correspondance oubliées (l'équivalent d'un `LEFT JOIN`), filtre différent |
-| Valeurs décalées de quelques unités | double comptage après un `$unwind`, comptage de valeurs distinctes oublié, condition sur un booléen ou une date mal convertie |
-| Mêmes valeurs, dans un autre ordre | tri incomplet, ex æquo, ordre métier |
-| Écart à la dernière décimale | arrondi, division entière |
-| `NaN` au lieu de `0` | valeur absente non remplacée (`$ifNull`) |
+| Symptôme                            | Causes possibles                                                                                                                                    |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Colonnes différentes                | nom de colonne, ordre des colonnes, colonne en trop (`_id`)                                                                                         |
+| Nombre de lignes différent          | lignes perdues pendant la migration (identifiant non unique), lignes sans correspondance oubliées (l'équivalent d'un `LEFT JOIN`), filtre différent |
+| Valeurs décalées de quelques unités | double comptage après un `$unwind`, comptage de valeurs distinctes oublié, condition sur un booléen ou une date mal convertie                       |
+| Mêmes valeurs, dans un autre ordre  | tri incomplet, ex æquo, ordre métier                                                                                                                |
+| Écart à la dernière décimale        | arrondi, division entière                                                                                                                           |
+| `NaN` au lieu de `0`                | valeur absente non remplacée (`$ifNull`)                                                                                                            |
 
 Pour chaque écart, décidez s'il vient :
 
@@ -163,11 +167,11 @@ Interprétez les résultats avec prudence : SQLite est un fichier sur votre mach
 
 La section 6 du notebook produit un tableau récapitulatif des 13 tests. Reportez-le dans la partie **Vérification** de votre support, et complétez-le :
 
-| Requête | Résultat | Remarque |
-|---|---|---|
-| q1 | ✅ | |
-| q5 | ✅ | comparaison triée par `artist_id` : ordre des ex æquo non déterminé par la requête SQL |
-| ... | | |
+| Requête | Résultat | Remarque                                                                               |
+| ------- | -------- | -------------------------------------------------------------------------------------- |
+| q1      | ✅       |                                                                                        |
+| q5      | ✅       | comparaison triée par `artist_id` : ordre des ex æquo non déterminé par la requête SQL |
+| ...     |          |                                                                                        |
 
 Ajoutez :
 
