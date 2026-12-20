@@ -1,11 +1,11 @@
 ---
 layout: page
 type: formation
-title: Séance 3
+title: Séance 4
 description: Tests de non-régression
 category: BUT 3 - SAÉ migration vers NoSQL
 visible: false
-img:
+img: assets/img/but/but3/sae/tests.webp
 tabs: true
 mermaid:
   enabled: true
@@ -21,12 +21,12 @@ mermaid:
 # Tests de non-régression
 
 <!-- prettier-ignore -->
-> **En bref.** La base NoSQL est remplie. Reste à le **prouver** à Lucia ORSINI : la nouvelle base doit répondre aux 13 questions de la séance 1 exactement comme l'ancienne. C'est l'étape 4 de la méthodologie, et la preuve centrale de votre oral.
+> **En bref.** La base NoSQL est remplie. Reste à le **prouver** à Lucia ORSINI : la nouvelle base doit répondre aux 13 questions de la séance 1 exactement comme avec SQLite.
 {: .block-example }
 
 À la fin de cette séance, vous devez avoir :
 
-- réécrit les **13 requêtes** en NoSQL ;
+- réécrit les **13 requêtes** en MongoDB ;
 - comparé automatiquement chaque résultat à sa **référence** ;
 - **expliqué** chaque écart, et corrigé ceux qui relèvent d'une erreur ;
 - montré que vos tests sont capables de **détecter** une migration défaillante.
@@ -48,34 +48,31 @@ flowchart LR
 ```
 
 <!-- prettier-ignore -->
-> :warning: Les fichiers de référence ne doivent **jamais** être modifiés pour faire passer un test. Si une référence vous semble fausse, expliquez-le à l'oral, mais laissez-la telle quelle : une référence corrigée après coup ne prouve plus rien.
+> :warning: Les fichiers de référence ne doivent **jamais** être modifiés pour faire passer un test.
+> Si une référence vous semble fausse, elle ne doit pas être modifiée manuellement. Une référence corrigée après coup ne prouve plus rien.
 {:.block-warning}
 
 # 1. Repartir d'une base propre
 
 ## 1.1 Récupérer le notebook de tests
 
-Le notebook `non_regression.ipynb` a été ajouté au dépôt d'origine. Comme en séance 2, ouvrez la page de **votre** dépôt `sae-groupeXX` sur GitHub, cliquez sur `Sync fork`, puis sur `Update branch`, et mettez à jour votre copie locale :
+Le notebook `non_regression.ipynb` a été ajouté au dépôt d'origine. Ouvrez la page de **votre** dépôt `sae-groupeXX` sur GitHub, cliquez sur `Sync fork`, puis sur `Update branch`
+
+{% include figure.liquid loading="eager" path="assets/img/but/but3/nosql/cassandra/git-sync-fork.png" title="GitHub sync fork" class="img-fluid rounded z-depth-1 mx-auto d-block" %}
+
+Puis, mettez à jour votre copie locale :
 
 ```bash
 cd <chemin/vers/sae-groupeXX>
 git pull
 ```
 
-Le notebook utilise le même fichier `.env` que `migration.ipynb`. Il contient :
-
-- la connexion aux deux bases, et la liste des collections migrées (section 1) ;
-- la fonction de comparaison `compare`, fournie (section 2) ;
-- une cellule par requête à réécrire (section 3) ;
-- les tests d'erreur (section 4), les mesures (section 5) et le bilan des tests (section 6).
-
 ## 1.2 Relancer la migration
 
 Avant de réécrire les requêtes, vérifiez que votre migration est **reproductible** :
 
 1. Ouvrez `migration.ipynb` et choisissez `Kernel > Restart Kernel and Run All Cells`. Le notebook doit s'exécuter sans erreur jusqu'au bout.
-2. Le tableau de volumétrie doit être entièrement à `True`, et les sommes de contrôle identiques dans les deux bases.
-3. Notez le temps total de la migration : vous le citerez à l'oral.
+2. Le tableau de volumétrie doit être entièrement à `True`, et les contrôles identiques dans les deux bases.
 
 Si la migration échoue ou n'est plus reproductible, corrigez-la en priorité : les tests n'ont de sens que sur une base que l'on sait reconstruire.
 
@@ -87,12 +84,10 @@ Le notebook fournit la fonction `compare(result, number, sort_by=None)`. Elle co
 2. le **nombre de lignes** ;
 3. le **contenu**, ligne par ligne.
 
-Pour éviter les faux écarts de type, le résultat est d'abord **écrit en CSV puis relu**, comme la référence l'a été : une date BSON devient la même chaîne de caractères que dans le fichier, un booléen `True` le même texte, etc.
-
 ```python
-q3 = ...                          # votre requête NoSQL, sous forme de DataFrame
+q3 = ...                          # votre requête MongoDB, sous forme de DataFrame
 results[3] = compare(q3, 3)
-# ✅ q3 : 4 lignes identiques à la référence
+# ✅ q3 : X lignes identiques à la référence
 ```
 
 Lorsque l'ordre des lignes n'est pas entièrement déterminé par la requête (deux artistes avec le même nombre de diffusions, par exemple), SQLite et MongoDB peuvent renvoyer les ex æquo dans un ordre différent. Passez alors dans `sort_by` les colonnes qui identifient une ligne, pour trier les deux tableaux de la même façon avant la comparaison :
@@ -102,7 +97,7 @@ results[5] = compare(q5, 5, sort_by=["artist_id"])
 ```
 
 <!-- prettier-ignore -->
-> :bulb: N'utilisez `sort_by` que lorsque l'ordre est réellement indéterminé, et dites-le à l'oral. Si la requête de la séance 1 précisait un ordre (`ORDER BY`), votre requête NoSQL doit le respecter.
+> :bulb: N'utilisez `sort_by` que lorsque l'ordre est réellement indéterminé. Si la requête de la séance 1 précisait un ordre (`ORDER BY`), votre requête NoSQL doit le respecter.
 {:.block-tip}
 
 # 3. Réécrire les 13 requêtes
@@ -143,7 +138,7 @@ Pour chaque écart, décidez s'il vient :
 
 - de la **requête NoSQL** : corrigez-la ;
 - de la **migration** : corrigez le script, relancez toute la migration, puis **tous** les tests ;
-- de la **référence** elle-même (ordre indéterminé, choix discutable à la séance 1) : expliquez-le à l'oral, sans modifier le fichier.
+- de la **référence** elle-même (ordre indéterminé, choix discutable à la séance 1) : expliquez-le, sans modifier le fichier.
 
 # 4. Prouver que les tests sont utiles
 
@@ -151,7 +146,7 @@ Un test qui ne peut pas échouer ne prouve rien. Pour montrer que vos tests dét
 
 Travaillez dans la section 4 du notebook.
 
-1. Supprimez une diffusion de MongoDB, en conservant le document supprimé dans une variable (`find_one_and_delete`).
+1. Supprimez une diffusion de MongoDB, en conservant le document supprimé dans une variable.
 2. Relancez les 13 comparaisons. Lesquelles échouent ? Lesquelles réussissent quand même ?
 3. Remettez la diffusion en place, et vérifiez que toutes les comparaisons réussissent de nouveau.
 4. Recommencez avec une autre erreur de migration, au choix : un titre dont le booléen `explicit` a été inversé, une date de sortie d'album décalée d'un an, un épisode de podcast supprimé...
@@ -159,32 +154,15 @@ Travaillez dans la section 4 du notebook.
 
 # 5. Pour aller plus loin : mesurer
 
-La directrice se plaignait de la **lenteur** des requêtes de programmation musicale. Dans la section 5 du notebook, mesurez avec `time.perf_counter()` le temps de quelques requêtes (par exemple la déclaration aux sociétés de droits, requête 5) dans SQLite et dans MongoDB.
+La directrice se plaignait de la **lenteur** des requêtes de programmation musicale.
+Dans la section 5 du notebook, mesurez avec `time.perf_counter()` le temps de quelques requêtes (par exemple la déclaration aux sociétés de droits) dans SQLite et dans MongoDB.
 
-Interprétez les résultats avec prudence : SQLite est un fichier sur votre machine, alors que votre base Atlas est distante, et son offre gratuite a des ressources limitées. Qu'est-ce qui, dans votre modèle, rend les requêtes plus simples ou plus rapides ? Qu'est-ce qui les rend plus coûteuses ?
-
-# 6. Préparer l'oral
-
-La section 6 du notebook produit un tableau récapitulatif des 13 tests. Reportez-le dans la partie **Vérification** de votre support, et complétez-le :
-
-| Requête | Résultat | Remarque                                                                               |
-| ------- | -------- | -------------------------------------------------------------------------------------- |
-| q1      | ✅       |                                                                                        |
-| q5      | ✅       | comparaison triée par `artist_id` : ordre des ex æquo non déterminé par la requête SQL |
-| ...     |          |                                                                                        |
-
-Ajoutez :
-
-- le tableau de **volumétrie** et les **sommes de contrôle** de la séance 2 ;
-- le résultat de vos **tests d'erreur** (section 4) ;
-- pour chaque écart restant, son explication et la raison pour laquelle vous ne l'avez pas corrigé.
-
-Dans l'**analyse critique**, revenez sur les trois problèmes de la directrice : lenteur, diffusions perdues, jointures à rallonge. Lesquels votre migration résout-elle réellement ? Pour les diffusions perdues, la base NoSQL apporte-t-elle une garantie que SQLite n'apportait pas, ou ce problème relève-t-il d'autre chose que du modèle de données ?
+Interprétez les résultats avec prudence. Qu'est-ce qui, dans votre modèle, rend les requêtes plus simples ou plus rapides ? Qu'est-ce qui les rend plus coûteuses ?
 
 # Versionnage et rendu
 
 ```bash
-git status                 # le fichier .env ne doit pas apparaître
+git status
 git add migration.ipynb non_regression.ipynb
 git commit -m 'Tests de non-régression'
 git push
@@ -200,5 +178,3 @@ Avant de rendre, vérifiez que les deux notebooks s'exécutent de bout en bout (
 - [ ] d'un tableau récapitulatif des tests, avec une explication pour chaque écart ;
 - [ ] d'au moins une erreur de migration simulée, détectée par vos tests ;
 - [ ] de deux notebooks, `migration.ipynb` et `non_regression.ipynb`, qui s'exécutent du début à la fin.
-
-Il vous reste à préparer l'oral, en particulier les parties **Vérification** et **Analyse critique**.
