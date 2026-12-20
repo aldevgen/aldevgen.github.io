@@ -111,8 +111,8 @@ ninja.data = [{
           description: "Migration de la base de données",
           section: "Formations",handler: () => {
               window.location.href = "/formations/but/but3/sae/migration-document/";
-            },},{id: "formations-séance-3",
-          title: 'Séance 3',
+            },},{id: "formations-séance-4",
+          title: 'Séance 4',
           description: "Tests de non-régression",
           section: "Formations",handler: () => {
               window.location.href = "/formations/but/but3/sae/test-non-regression/";
